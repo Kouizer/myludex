@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../core/constants/app_colors.dart';
 import 'collections_screen.dart';
 import 'all_games_screen.dart';
@@ -20,11 +21,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     const SettingsScreen(),
   ];
 
-  final List<String> _titles = [
-    'Koleksiyonlar',
-    'Tüm Oyunlar',
-    'Ayarlar',
-  ];
+  final List<String> _titles = ['Koleksiyonlar', 'Tüm Oyunlar', 'Ayarlar'];
 
   @override
   Widget build(BuildContext context) {
@@ -33,11 +30,13 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
     return Scaffold(
       // Masaüstünde AppBar'a gerek yok, mobilde başlık gösterelim
-      appBar: isDesktop ? null : AppBar(
-        title: Text(_titles[_selectedIndex]),
-        centerTitle: true,
-        backgroundColor: AppColors.surface,
-      ),
+      appBar: isDesktop
+          ? null
+          : AppBar(
+              title: Text(_titles[_selectedIndex]),
+              centerTitle: true,
+              backgroundColor: AppColors.surface,
+            ),
       body: Row(
         children: [
           // Sadece masaüstünde sol menüyü göster
@@ -53,8 +52,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               labelType: NavigationRailLabelType.all,
               selectedIconTheme: const IconThemeData(color: AppColors.primary),
               selectedLabelTextStyle: const TextStyle(color: AppColors.primary),
-              unselectedIconTheme: const IconThemeData(color: AppColors.textSecondary),
-              unselectedLabelTextStyle: const TextStyle(color: AppColors.textSecondary),
+              unselectedIconTheme: const IconThemeData(
+                color: AppColors.textSecondary,
+              ),
+              unselectedLabelTextStyle: const TextStyle(
+                color: AppColors.textSecondary,
+              ),
               destinations: const [
                 NavigationRailDestination(
                   icon: Icon(Icons.collections_bookmark_outlined),
@@ -73,44 +76,44 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 ),
               ],
             ),
-          
+
           // Seçilen ekranı geri kalan alana yay
-          Expanded(
-            child: _screens[_selectedIndex],
-          ),
+          Expanded(child: _screens[_selectedIndex]),
         ],
       ),
-      
+
       // Sadece mobilde alt menüyü göster
-      bottomNavigationBar: isDesktop ? null : BottomNavigationBar(
-        backgroundColor: AppColors.surface,
-        currentIndex: _selectedIndex,
-        onTap: (int index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textSecondary,
-        type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.collections_bookmark_outlined),
-            activeIcon: Icon(Icons.collections_bookmark),
-            label: 'Koleksiyonlar',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.sports_esports_outlined),
-            activeIcon: Icon(Icons.sports_esports),
-            label: 'Oyunlar',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings_outlined),
-            activeIcon: Icon(Icons.settings),
-            label: 'Ayarlar',
-          ),
-        ],
-      ),
+      bottomNavigationBar: isDesktop
+          ? null
+          : BottomNavigationBar(
+              backgroundColor: AppColors.surface,
+              currentIndex: _selectedIndex,
+              onTap: (int index) {
+                setState(() {
+                  _selectedIndex = index;
+                });
+              },
+              selectedItemColor: AppColors.primary,
+              unselectedItemColor: AppColors.textSecondary,
+              type: BottomNavigationBarType.fixed,
+              items: const [
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.collections_bookmark_outlined),
+                  activeIcon: Icon(Icons.collections_bookmark),
+                  label: 'Koleksiyonlar',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.sports_esports_outlined),
+                  activeIcon: Icon(Icons.sports_esports),
+                  label: 'Oyunlar',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.settings_outlined),
+                  activeIcon: Icon(Icons.settings),
+                  label: 'Ayarlar',
+                ),
+              ],
+            ),
     );
   }
 }

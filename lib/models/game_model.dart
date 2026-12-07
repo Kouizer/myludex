@@ -50,7 +50,9 @@ class GameModel {
       userScore: (map['userScore'] as num).toDouble(),
       platform: map['platform'],
       status: map['status'],
-      playTimeHours: map['playTimeHours'] != null ? (map['playTimeHours'] as num).toDouble() : null,
+      playTimeHours: map['playTimeHours'] != null
+          ? (map['playTimeHours'] as num).toDouble()
+          : null,
       notes: map['notes'],
       releaseYear: map['releaseYear'],
       createdAt: DateTime.parse(map['createdAt']),

@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
@@ -67,7 +68,9 @@ class DatabaseHelper {
     ''');
 
     // Arama ve filtreleme performansını artırmak için indeksler
-    await db.execute('CREATE INDEX idx_games_collectionId ON games(collectionId)');
+    await db.execute(
+      'CREATE INDEX idx_games_collectionId ON games(collectionId)',
+    );
     await db.execute('CREATE INDEX idx_games_title ON games(title)');
   }
 
