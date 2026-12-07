@@ -1,8 +1,8 @@
 # Roadmap
 
 - **Last updated:** 2026-12-07
-- **Current stage:** M0 — planning complete; implementation not started
-- **Next action:** start M0-002 (formatting) after M0-001 user approval
+- **Current stage:** M0 — implementation in progress (M0-001, M0-002 complete)
+- **Next action:** start M0-003 (replace the empty test suite)
 
 Status values: **Not started**, **Awaiting approval**, **In progress**,
 **Blocked**, **Complete**.
@@ -54,7 +54,7 @@ regressions.
 
 - Approve the scope and the pre-M0 documentation (M0-001, complete).
 - Fix formatting across the existing Dart files in a dedicated, approved change
-  (including the committed navigation shell).
+  (including the committed navigation shell). Done in M0-002.
 - Replace the empty test file with meaningful tests (M0-003):
   - model round-trip (including nulls),
   - app shell widget smoke test.
@@ -71,8 +71,8 @@ regressions.
 
 **Exit criteria:**
 
-- [ ] M0 scope and decisions approved (M0-001).
-- [ ] `dart format --output=none --set-exit-if-changed .` passes.
+- [x] M0 scope and decisions approved (M0-001).
+- [x] `dart format --output=none --set-exit-if-changed .` passes.
 - [ ] `flutter analyze` passes.
 - [ ] `flutter test` passes with real tests.
 - [ ] Database schema-creation smoke test passes in memory/temporary storage

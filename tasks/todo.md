@@ -12,10 +12,10 @@
   M0 is approved for baseline work only. Record:
   `tasks/active/M0-001-m0-scope/` (self-reviewed; awaiting user approval before
   M0-002).
-- [ ] **M0-002 — Fix formatting drift.** Run `dart format` on the existing Dart
-  files in a dedicated change, including the committed navigation shell, then
-  make `dart format --output=none --set-exit-if-changed .` pass. Do not mix with
-  behaviour changes. (TD-01)
+- [x] **M0-002 — Fix formatting drift.** Ran `dart format` on the 10 reported
+  Dart files (including the committed navigation shell); G1 now exits 0, analyze
+  and the Windows build pass. Record: `tasks/completed/M0-002-format-drift/`.
+  (TD-01)
 - [ ] **M0-003 — Replace the empty test suite.** Delete/replace the no-op
   `test/widget_test.dart`; add model round-trip (including nulls) and app shell
   widget tests. `flutter test` must exit 0. Database coverage belongs to
@@ -30,8 +30,8 @@
   Do not change `ndkVersion` or project configuration without approval.
   (ENV-001, K-3)
 - [ ] **M0-006 — Establish the green baseline.** Record actual gate results in
-  `docs/quality/quality-gates.md` and update `docs/PROJECT.md` and the
-  `AGENTS.md` baseline snapshot.
+  `docs/quality/quality-gates.md` (G1 already passes after M0-002) and update
+  `docs/PROJECT.md` and the `AGENTS.md` baseline snapshot.
 
 ## P1 — Core product milestones
 
