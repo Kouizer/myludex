@@ -1,0 +1,180 @@
+# TODO
+
+- **Last updated:** 2026-12-07
+- **Ordering:** P0 blocks a trustworthy baseline; P1 delivers the product;
+  P2 is polish/decisions; P3 is deferred.
+- **Rule:** when work is completed, check the box, record evidence in a task,
+  and update `roadmap.md` if a milestone changed.
+
+## P0 — Baseline and safety (before feature work)
+
+- [ ] **M0-001 — Approve and start M0.** Read `docs/PROJECT.md`,
+  `docs/architecture/architecture-review.md`, and this roadmap. Obtain explicit
+  user approval before touching application code.
+- [ ] **M0-002 — Fix formatting drift.** Run `dart format` on the existing Dart
+  files in a dedicated change, including the uncommitted navigation work, then
+  make `dart format --output=none --set-exit-if-changed .` pass. Do not mix with
+  behaviour changes. (TD-01)
+- [ ] **M0-003 — Replace the empty test suite.** Delete/replace the no-op
+  `test/widget_test.dart`; add model round-trip, app shell widget, and DB
+  schema smoke tests. `flutter test` must exit 0. (TD-02)
+- [ ] **M0-004 — Add a database test harness.** Use `sqflite_common_ffi` with
+  an in-memory/temp database; extract schema creation for testability if
+  needed. (TD-02)
+- [ ] **M0-005 — Verify both platform builds.** Windows passes; Android is
+  currently blocked by missing NDK `28.2.13676358`. Install the NDK or document
+  the exact blocker and resolution. (ENV-001)
+- [ ] **M0-006 — Establish the green baseline.** Record actual gate results in
+  `docs/quality/quality-gates.md` and update `docs/PROJECT.md`.
+
+## P1 — Core product milestones
+
+### M1 — Database and data models
+
+- [ ] **M1-001 — Enable foreign keys.** Add `onConfigure` with
+  `PRAGMA foreign_keys = ON`; test collection deletion detaches games. (TD-03)
+- [ ] **M1-002 — Add migrations.** Schema version constant and ordered
+  `onUpgrade`; migration test from v1. (TD-04)
+- [ ] **M1-003 — Split data access.** Add `CollectionRepository` and
+  `GameRepository`; keep SQL out of UI/providers. (TD-05)
+- [ ] **M1-004 — Add Riverpod data wiring.** Database/repository providers and
+  one `AsyncNotifier` slice. (TD-06)
+- [ ] **M1-005 — Fix database lifecycle.** `close()` resets the cached handle;
+  add a test reset; guard concurrent opens. (TD-07)
+- [ ] **M1-006 — Fix nullable model updates.** Add explicit clear/detach APIs
+  for `collectionId`, `posterFileName`, `playTimeHours`, `notes`,
+  `releaseYear`, `description`. (TD-08)
+- [ ] **M1-007 — Add persistence errors.** A small typed error boundary for
+  open/migrate/query failures. (TD-12)
+- [ ] **M1-008 — Decide score/status/platform rules.** Record decisions before
+  constraints: score range/precision, unrated state, status values, platform
+  values. (F-11)
+
+### M2 — Collections
+
+- [ ] **M2-001 — Collection list/grid** with loading, empty, error, data states.
+- [ ] **M2-002 — Create/edit collection form** with validation.
+- [ ] **M2-003 — Collection detail** with its games and empty state.
+- [ ] **M2-004 — Delete collection** with confirmation and game detach.
+- [ ] **M2-005 — Collection tests** (widget + DB) and docs update.
+
+### M3 — Games and scoring
+
+- [ ] **M3-001 — All Games / collection / standalone scopes.**
+- [ ] **M3-002 — Game create/edit form** with all fields.
+- [ ] **M3-003 — Move/detach game** between collections and standalone.
+- [ ] **M3-004 — Delete game** with confirmation.
+- [ ] **M3-005 — Score input/validation/format/colour.**
+- [ ] **M3-006 — Score independence tests.**
+- [ ] **M3-007 — Game tests and docs update.**
+
+### M4 — Posters
+
+- [ ] **M4-001 — Poster storage service** (app support dir, UUID names,
+  temp-write + rename). (TD-13)
+- [ ] **M4-002 — Picker integration** with cancel/content-URI handling.
+- [ ] **M4-003 — Image validation** (format, size, decode).
+- [ ] **M4-004 — Attach/replace/remove UI** for games and collections.
+- [ ] **M4-005 — Placeholder and error fallback.**
+- [ ] **M4-006 — Orphan cleanup** (explicit, safe).
+- [ ] **M4-007 — Poster tests and platform validation.**
+
+### M5 — UI and visual design
+
+- [ ] **M5-001 — Finalize theme, spacing, typography.**
+- [ ] **M5-002 — Responsive layouts** for phone and desktop.
+- [ ] **M5-003 — Empty/loading/error/confirmation states everywhere.**
+- [ ] **M5-004 — Accessibility pass** (contrast, semantics, text scale,
+  keyboard/touch).
+- [ ] **M5-005 — Localization decision** and ADR. (TD-11)
+
+### M6 — Search, filter, sort
+
+- [ ] **M6-001 — Search by title** with debounce and stale-result handling.
+- [ ] **M6-002 — Filters** (collection/standalone, status, platform, score).
+- [ ] **M6-003 — Sorting** with stable tie-breakers.
+- [ ] **M6-004 — Turkish case-folding test** and query edge cases.
+- [ ] **M6-005 — Performance check** with a realistic fixture.
+
+### M7 — Backup and restore
+
+- [ ] **M7-001 — Versioned ZIP format + manifest.**
+- [ ] **M7-002 — Export** with consistent snapshot and archive verification.
+- [ ] **M7-003 — Restore** with staging, validation, rollback, refresh.
+- [ ] **M7-004 — Corrupt/future/path-traversal/zip-bomb handling.**
+- [ ] **M7-005 — Backup/restore test matrix.**
+- [ ] **M7-006 — Cross-platform restore validation.**
+- [ ] **M7-007 — Interrupted-restore recovery.** (TD-14)
+
+### M8 — Platform validation
+
+- [ ] **M8-001 — Windows release build + clean-profile smoke test.**
+- [ ] **M8-002 — Android debug/release build + device smoke test.**
+- [ ] **M8-003 — Manual flows on both platforms.**
+- [ ] **M8-004 — Storage/picker/permission checks.**
+- [ ] **M8-005 — Window resize / rotation / process-death checks.**
+- [ ] **M8-006 — Performance sanity.**
+
+### M9 — Release
+
+- [ ] **M9-001 — Product metadata, icons, README.** (TD-10, TD-18)
+- [ ] **M9-002 — Real Android signing config.** (TD-15)
+- [ ] **M9-003 — Version bump and release notes.**
+- [ ] **M9-004 — Upgrade-from-previous-version test.**
+- [ ] **M9-005 — Artifacts + checksums.**
+- [ ] **M9-006 — Final release checklist.**
+
+## P2 — Decisions and quality improvements
+
+- [ ] **DEC-001 — Record score scale/precision ADR.** (F-11)
+- [ ] **DEC-002 — Record status/platform value policy.**
+- [ ] **DEC-003 — Record localization policy.** (TD-11)
+- [ ] **DEC-004 — Record backup format/security decisions** (encryption,
+  checksums, compression).
+- [ ] **DEC-005 — Re-evaluate unused dependencies** (`http`,
+  `flutter_markdown_plus`, `shared_preferences`, `intl`, `cupertino_icons`).
+  Remove only when a feature decision is final. (TD-09)
+- [ ] **Q-001 — Add `updatedAt`/schema metadata** if needed. (TD-17)
+- [ ] **Q-002 — Add `CHECK` constraints** after rules stabilize. (F-16)
+- [ ] **Q-003 — Improve search indexing** (`LIKE`/FTS5) after measurement.
+- [ ] **Q-004 — Add CI** for format/analyze/test and release builds.
+- [ ] **Q-005 — Add golden tests** for key visual states (optional).
+
+## P3 — Deferred / explicitly out of scope
+
+- [ ] Cloud sync or accounts.
+- [ ] Multi-user libraries.
+- [ ] Automatic metadata lookup.
+- [ ] Backup encryption.
+- [ ] Incremental backups.
+- [ ] Collection hierarchies or tags.
+- [ ] iOS/macOS/Linux/Web support.
+- [ ] Router package / deep links (revisit only with a concrete need).
+
+## Environment blockers
+
+- [ ] **ENV-001 — Android NDK missing.** `flutter build apk --debug` failed:
+  `Android sdkmanager did not install NDK 28.2.13676358` into
+  `C:\Users\Enes\AppData\Local\Android\sdk`. Install the NDK or align
+  `ndkVersion` with an installed version, then re-run. Do not change the version
+  casually; verify plugin compatibility.
+- [ ] **ENV-002 — Android runtime device not confirmed.** Build success does not
+  prove file-picker/storage behaviour. Confirm an emulator or physical device
+  for M8.
+- [ ] **ENV-003 — Chrome unavailable.** Web is not a target; no action unless
+  the product scope changes.
+
+## Completed
+
+- [x] **OPS-001 — Engineering infrastructure.** `AGENTS.md`, scoped agent
+  instructions, `docs/`, `tasks/`, five OpenCode skills, quality-gate
+  definition. Verified 2026-12-07. No application code changed. Record:
+  `tasks/completed/OPS-001-engineering-infrastructure/`.
+
+## How to use this list
+
+1. Work top-down within P0/P1 unless a dependency says otherwise.
+2. Create a task folder for anything non-trivial.
+3. Record evidence; do not check a box based on intent.
+4. Move completed task folders to `tasks/completed/`.
+5. Keep this list short enough to be trusted; archive or delete stale items.
