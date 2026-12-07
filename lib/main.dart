@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-
+import 'screens/main_navigation_screen.dart';
 import 'core/constants/app_colors.dart';
 
 void main() {
@@ -44,12 +44,8 @@ class MyLudexApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      // Şimdilik boş bir sayfa gösteriyoruz, bir sonraki adımda UI'ı bağlayacağız.
-      home: const Scaffold(
-        body: Center(
-          child: Text('MyLudex Başlatılıyor...', style: TextStyle(color: Colors.white)),
-        ),
-      ),
+      // Ana iskeleti buraya bağladık
+      home: const MainNavigationScreen(),
     );
   }
 }
