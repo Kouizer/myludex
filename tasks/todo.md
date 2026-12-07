@@ -8,24 +8,30 @@
 
 ## P0 — Baseline and safety (before feature work)
 
-- [ ] **M0-001 — Approve and start M0.** Read `docs/PROJECT.md`,
-  `docs/architecture/architecture-review.md`, and this roadmap. Obtain explicit
-  user approval before touching application code.
+- [x] **M0-001 — Approve and start M0.** Scope and decisions K-1 – K-6 recorded;
+  M0 is approved for baseline work only. Record:
+  `tasks/active/M0-001-m0-scope/` (self-reviewed; awaiting user approval before
+  M0-002).
 - [ ] **M0-002 — Fix formatting drift.** Run `dart format` on the existing Dart
-  files in a dedicated change, including the uncommitted navigation work, then
+  files in a dedicated change, including the committed navigation shell, then
   make `dart format --output=none --set-exit-if-changed .` pass. Do not mix with
   behaviour changes. (TD-01)
 - [ ] **M0-003 — Replace the empty test suite.** Delete/replace the no-op
-  `test/widget_test.dart`; add model round-trip, app shell widget, and DB
-  schema smoke tests. `flutter test` must exit 0. (TD-02)
+  `test/widget_test.dart`; add model round-trip (including nulls) and app shell
+  widget tests. `flutter test` must exit 0. Database coverage belongs to
+  M0-004. (TD-02, K-2)
 - [ ] **M0-004 — Add a database test harness.** Use `sqflite_common_ffi` with
-  an in-memory/temp database; extract schema creation for testability if
-  needed. (TD-02)
+  an in-memory/temp database; verify schema creation; extract schema creation
+  for testability if needed. Foreign-key enforcement and deletion behaviour
+  stay in M1. One logical task and one commit. (TD-02, K-2, K-6)
 - [ ] **M0-005 — Verify both platform builds.** Windows passes; Android is
-  currently blocked by missing NDK `28.2.13676358`. Install the NDK or document
-  the exact blocker and resolution. (ENV-001)
+  currently blocked by missing NDK `28.2.13676358`. Install it with standard
+  Android SDK tooling; if blocked, document the exact blocker and resolution.
+  Do not change `ndkVersion` or project configuration without approval.
+  (ENV-001, K-3)
 - [ ] **M0-006 — Establish the green baseline.** Record actual gate results in
-  `docs/quality/quality-gates.md` and update `docs/PROJECT.md`.
+  `docs/quality/quality-gates.md` and update `docs/PROJECT.md` and the
+  `AGENTS.md` baseline snapshot.
 
 ## P1 — Core product milestones
 
@@ -98,6 +104,8 @@
 
 ### M7 — Backup and restore
 
+> Deferred beyond the first MVP (approved M0 decision K-4).
+
 - [ ] **M7-001 — Versioned ZIP format + manifest.**
 - [ ] **M7-002 — Export** with consistent snapshot and archive verification.
 - [ ] **M7-003 — Restore** with staging, validation, rollback, refresh.
@@ -155,9 +163,9 @@
 
 - [ ] **ENV-001 — Android NDK missing.** `flutter build apk --debug` failed:
   `Android sdkmanager did not install NDK 28.2.13676358` into
-  `C:\Users\Enes\AppData\Local\Android\sdk`. Install the NDK or align
-  `ndkVersion` with an installed version, then re-run. Do not change the version
-  casually; verify plugin compatibility.
+  `C:\Users\Enes\AppData\Local\Android\sdk`. Install the NDK with standard
+  Android SDK tooling, then re-run. Do not change `ndkVersion` or other project
+  configuration without explicit approval (K-3).
 - [ ] **ENV-002 — Android runtime device not confirmed.** Build success does not
   prove file-picker/storage behaviour. Confirm an emulator or physical device
   for M8.

@@ -40,8 +40,9 @@ it.
 - `flutter analyze` passes. `dart format --output=none --set-exit-if-changed .`
   fails on the pre-existing Dart files. `flutter test` fails because no tests
   exist.
-- The working tree contains user changes: `lib/main.dart` is modified and
-  `lib/screens/` is untracked. Preserve them.
+- The navigation shell (`lib/main.dart` and `lib/screens/`) was committed as a
+  preservation checkpoint (`55e1e88`) on 2026-12-07. Treat it as user work: do
+  not revert or reformat it without explicit approval.
 
 Read `docs/PROJECT.md` for the full verified inventory and
 `docs/architecture/architecture-review.md` for known debt.

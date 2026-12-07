@@ -8,8 +8,9 @@ Read the root `AGENTS.md` first. These rules apply to everything under `lib/`.
   theme, and the navigation shell.
 - `core/` contains shared constants and the database helper.
 - `models/` contains pure Dart entity models.
-- `screens/` contains the existing shell screens; it is currently **untracked
-  user work**. Do not delete, move, or reformat it without explicit approval.
+- `screens/` contains the existing shell screens, committed as a preservation
+  checkpoint (`55e1e88`). Treat them as user work: do not delete, move, or
+  reformat them without explicit approval.
 - There are no repositories, providers (beyond `ProviderScope`), or feature
   workflows.
 

@@ -2,7 +2,8 @@
 
 - **Status of this document:** verified snapshot
 - **Verified on:** 2026-12-07
-- **Repository state:** branch `main`, two commits, uncommitted user work
+- **Repository state:** branch `main`, four commits; navigation shell committed
+  as a preservation checkpoint
 - **Verified by:** direct inspection of the working tree, `pubspec.yaml`,
   `pubspec.lock`, all Dart sources, platform folders, and baseline commands
 
@@ -32,14 +33,14 @@ workflows are not implemented.
 | Windows toolchain | Visual Studio Community 2026 18.12.1, Windows SDK 10.0.26100.0 |
 | Android toolchain | Android SDK 36.0.0, Java 25.0.4 (Android Studio JBR) |
 | Git branch | `main`, tracking `origin/main` |
-| Commits | `3da3a85`, `a2737c6` |
+| Commits | `a2737c6`, `3da3a85`, `4777653`, `55e1e88` |
 
 Only `android/` and `windows/` platform projects exist. There are no `ios/`,
 `web/`, `linux/`, or `macos/` folders.
 
 ## 3. Repository inventory
 
-### Source tree (tracked files plus untracked user work)
+### Source tree (tracked files)
 
 ```text
 lib/
@@ -61,16 +62,13 @@ assets/
 └── images/placeholder_poster.png
 ```
 
-### Uncommitted user work (preserve)
+### User work (committed preservation checkpoint)
 
-`git status` reports:
-
-- `modified: lib/main.dart`
-- `untracked: lib/screens/`
-
-The diff replaces the placeholder home page with `MainNavigationScreen` and
-adds the import. The four screen files are untracked. These changes belong to
-the user; do not revert, reformat, or overwrite them without explicit approval.
+The navigation shell was committed as checkpoint `55e1e88` on 2026-12-07. The
+commit replaces the placeholder home page with `MainNavigationScreen`, adds its
+import, and adds the four screen files. It is a preservation checkpoint, not a
+claim that the navigation feature is complete. Do not revert, reformat, or
+overwrite it without explicit approval.
 
 ## 4. Technology stack
 
@@ -313,7 +311,7 @@ excludes `build/**`, `android/**`, and `windows/**`.
 
 ## 12. Immediate next step
 
-The engineering infrastructure is in place. Application work has not started.
-Proceeding to milestone M0 requires explicit user approval. M0 should begin by
-fixing the baseline gates (TD-01, TD-02) and establishing a minimal database
-test harness before any feature work.
+The engineering infrastructure is in place and the M0 scope is recorded in
+`tasks/active/M0-001-m0-scope/`. Application work has not started. After user
+approval, M0 begins with M0-002 (formatting), then M0-003/M0-004 (model, widget,
+and database tests), M0-005 (platform builds), and M0-006 (green baseline).

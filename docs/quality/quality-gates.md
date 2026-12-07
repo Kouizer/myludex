@@ -171,12 +171,16 @@ verify plugin compatibility first.
 
 The M0 exit target:
 
+M0-003 covers model and widget tests; M0-004 covers the SQLite schema test.
+Foreign-key enforcement is an M1 concern.
+
 - [ ] G1 passes for all Dart files.
 - [ ] G2 passes.
 - [ ] G3 passes with meaningful tests (not an empty suite).
 - [ ] G4 passes on Windows.
 - [ ] G4 passes on Android.
-- [ ] Baseline database test opens the schema and verifies FK behaviour.
+- [ ] Baseline database test opens the schema and verifies table creation
+      (foreign-key enforcement and deletion behaviour belong to M1).
 - [ ] Results are recorded with dates and commands.
 - [ ] `tasks/todo.md` reflects remaining debt.
 

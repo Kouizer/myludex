@@ -1,8 +1,8 @@
 # Roadmap
 
 - **Last updated:** 2026-12-07
-- **Current stage:** pre-M0; engineering infrastructure established
-- **Next action:** await explicit approval to start M0
+- **Current stage:** M0 — planning complete; implementation not started
+- **Next action:** start M0-002 (formatting) after M0-001 user approval
 
 Status values: **Not started**, **Awaiting approval**, **In progress**,
 **Blocked**, **Complete**.
@@ -25,7 +25,7 @@ Status values: **Not started**, **Awaiting approval**, **In progress**,
 
 | Milestone | Name | Status | Depends on |
 | --- | --- | --- | --- |
-| M0 | Repository analysis and project foundation | Awaiting approval | Pre-M0 |
+| M0 | Repository analysis and project foundation | In progress | Pre-M0 |
 | M1 | Database and data models | Not started | M0 |
 | M2 | Collection management | Not started | M1 |
 | M3 | Game management and scoring | Not started | M1 |
@@ -35,6 +35,11 @@ Status values: **Not started**, **Awaiting approval**, **In progress**,
 | M7 | Backup and restore | Not started | M4 |
 | M8 | Windows and Android validation | Not started | M2–M7 |
 | M9 | Release preparation | Not started | M8 |
+
+**MVP focus (approved):** collections, games (including standalone),
+game-to-collection assignment, basic scores/play statuses, poster management,
+basic search/sorting, and Windows/Android builds. Backup/restore (M7) is
+deferred beyond the first MVP.
 
 ## M0 — Repository analysis and project foundation
 
@@ -47,27 +52,31 @@ regressions.
 
 **Deliverables:**
 
-- Approve the scope and the pre-M0 documentation.
+- Approve the scope and the pre-M0 documentation (M0-001, complete).
 - Fix formatting across the existing Dart files in a dedicated, approved change
-  (including the uncommitted navigation work).
-- Replace the empty test file with meaningful tests:
+  (including the committed navigation shell).
+- Replace the empty test file with meaningful tests (M0-003):
   - model round-trip (including nulls),
-  - app shell widget smoke test,
-  - database schema creation test with `sqflite_common_ffi`.
-- Extract or expose schema creation for testability if needed (no behaviour
-  change).
-- Verify Windows and Android builds; if Android is blocked by a missing NDK,
-  document the exact requirement and either install it or record a blocker.
+  - app shell widget smoke test.
+- Add a database test harness (M0-004): SQLite schema creation with
+  `sqflite_common_ffi`; extract schema creation for testability if needed (no
+  behaviour change).
+- Verify Windows and Android builds (M0-005); if Android is blocked by a missing
+  NDK, install it with standard Android SDK tooling or record a blocker. Do not
+  change `ndkVersion` without approval.
 - Establish a small debug logging/error boundary only if needed for tests; do
   not build a framework.
-- Update `docs/PROJECT.md`, `tasks/todo.md`, and the quality-gate baseline.
+- Update `docs/PROJECT.md`, `AGENTS.md`, `tasks/todo.md`, and the quality-gate
+  baseline (M0-006).
 
 **Exit criteria:**
 
+- [ ] M0 scope and decisions approved (M0-001).
 - [ ] `dart format --output=none --set-exit-if-changed .` passes.
 - [ ] `flutter analyze` passes.
 - [ ] `flutter test` passes with real tests.
-- [ ] Database smoke test passes in memory/temporary storage.
+- [ ] Database schema-creation smoke test passes in memory/temporary storage
+      (foreign-key enforcement belongs to M1).
 - [ ] `flutter build windows` passes.
 - [ ] `flutter build apk --debug` passes, or the environment blocker is
       documented with a concrete resolution.
